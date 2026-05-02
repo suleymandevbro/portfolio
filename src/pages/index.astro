@@ -33,21 +33,21 @@ const projects = (await getCollection('work'))
 			<header class="hero">
 				<Hero
 					title="Hello, my name is Suleyman Myradov"
-					tagline="I am a Full Stack web developer"
+					tagline="I am a Full Stack web developer & AI engineer"
 					align="start"
 				>
 					<div class="roles">
-						<Pill><Icon icon="code" size="1.33em" /> Developer</Pill>
-						<Pill><Icon icon="tech-ent" size="1.33em" /> Tech Enthusiast</Pill>
-						<Pill><Icon icon="discipline" size="1.33em" /> Multidisciplinary</Pill>
+						<Pill><Icon icon="list" size="1.33em" /> 2.5 Years Experience</Pill>
+						<Pill><Icon icon="strategy" size="1.33em" /> Continuous Learner</Pill>
+						<Pill><Icon icon="terminal-window" size="1.33em" /> Fast Development</Pill>
 					</div>
 				</Hero>
 
 				<img
-					alt="3d picture of developer fro home page"
+					alt="3d picture of developer for home page"
 					width="480"
 					height="620"
-					src={getAssetPath('home.jpg')}
+					src={getAssetPath('home.jpeg')}
 				/>
 			</header>
 
@@ -86,14 +86,14 @@ const projects = (await getCollection('work'))
 				<header class="section-header stack gap-2 lg:gap-4">
 					<h3>Skills</h3>
 					<p>
-					Proficient in HTML, CSS, JavaScript, React.js, Node.js, Express.js, Redux, PostgreSQL, and adept at crafting cohesive web solutions.
+					Specializing in backend engineering with Go, frontend development with React, and AI & machine learning integration. I build generative AI applications powered by LLMs, architect full-stack systems, and design scalable distributed APIs with a focus on performance optimization and data engineering.
 					</p>
 				</header>
 
 				<div class="gallery">
 					<Grid variant="small">
 						{
-							['HTML', 'CSS', 'Java Script', 'React.js', 'Node', 'PostgreSQL', 'Astro', 'Express.js', 'Redux'].map((brand) => (
+							['Backend Engineering (Go)', 'Frontend Development (React)', 'AI & Machine Learning Integration', 'Generative AI & LLM Applications', 'Full-Stack System Design', 'Data Processing & Feature Engineering', 'Performance Optimization', 'Scalable & Distributed Systems', 'API Design & Integration'].map((brand) => (
 								<li class="mention-card">
 									<p>{brand}</p>
 								</li>

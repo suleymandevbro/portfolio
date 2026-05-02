@@ -3,57 +3,96 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 import ContactCTA from '../components/ContactCTA.astro';
 import Hero from '../components/Hero.astro';
-import { getAssetPath } from '../lib/config';
+
+const backendTech = ['Go', 'REST services', 'microservices', 'RPC with go-zero', 'WebSockets', 'caching', 'file handling', 'clean architecture', 'Kafka', 'Redis', 'PostgreSQL', 'ClickHouse', 'MinIO'];
+const frontendTech = ['React.js', 'Next.js', 'Astro', 'Tailwind CSS', 'Zustand', 'Redux', 'TanStack Query', 'MUI', 'shadcn/ui'];
+const aiTech = ['TensorFlow', 'Keras', 'PyTorch', 'scikit-learn', 'small LLMs', 'LangChain', 'vector databases', 'RAG'];
+const education = [
+	'Bachelor in Logistics, International Oil and Gas University of Turkmenistan',
+	'IBM AI Engineering Professional Certificate on Coursera',
+	'Zero to Mastery: Full Stack Web Development',
+];
 ---
 
 <BaseLayout title="About | Suleyman Myradov" description="About Suleyman Myradov">
 	<div class="stack gap-20">
-		<main class="wrapper about">
-			<Hero
-				title="About"
-				tagline="Thanks for stopping by. Read below to learn more about myself and my background."
-			>    
-				<img
-					width="1553"
-					height="873"
-					src={getAssetPath('about.png')}
-					alt="3d picture for about page"
-				/>
-			</Hero>
-			<section>
-				<h2 class="section-title">Background</h2>
-				<div class="content">
-					<p>
-						With a passion for technology and a strong drive for innovation, I have cultivated a diverse
-						 and dynamic background that sets the stage for my journey in the world of web development.
-						My professional journey has been a tapestry of experiences and skills that have shaped mypproach to problem-solving and creativity.
-					</p>
-					<p>
-						Beyond the professional realm, I am an avid Physics, Math, Literature, Psychology, Philosophy, Economics, Marketing 
-						which often provides me with unique perspectives and creative inspirations that I bring to my work.
+		<main class="wrapper resume">
+			<Hero title="About" tagline="Backend, frontend, and AI engineering." align="start" />
 
-           			</p>
+			<div class="resume-grid">
+				<aside class="sidebar stack gap-5">
+					<section class="panel profile-card">
+						<h2>Profile</h2>
+						<p>
+							I build backend systems, frontend interfaces, Telegram bots, and AI applications.
+						</p>
+					</section>
 
-					<p>
-						I am a lifelong learner, always seeking opportunities to expand my knowledge and skillset. 
-						Whether it's mastering a new technology or exploring innovative approaches, I am dedicated to personal and professional growth.
-					</p>
+					<section class="panel">
+						<h2>Core Stack</h2>
+						<div class="chips">
+							{[...backendTech.slice(0, 6), ...frontendTech.slice(0, 5), ...aiTech.slice(0, 4)].map((item) => (
+								<span class="chip">{item}</span>
+							))}
+						</div>
+					</section>
+
+					<section class="panel">
+						<h2>Education</h2>
+						<ul class="list">
+							{education.map((item) => <li>{item}</li>)}
+						</ul>
+					</section>
+				</aside>
+
+				<div class="main-column stack gap-5">
+					<section class="panel">
+						<h2>Backend</h2>
+						<p>
+							I build REST services, microservices, RPC services with go-zero, WebSockets, caching,
+							file handling, and clean architecture-based projects.
+						</p>
+						<div class="chips">
+							{backendTech.map((item) => (
+								<span class="chip">{item}</span>
+							))}
+						</div>
+					</section>
+
+					<section class="panel">
+						<h2>Frontend</h2>
+						<p>
+							I work with React.js, Next.js, Astro, Tailwind CSS, Zustand, Redux, TanStack Query,
+							MUI, and shadcn/ui to build user interfaces and manage application state.
+						</p>
+						<div class="chips">
+							{frontendTech.map((item) => (
+								<span class="chip">{item}</span>
+							))}
+						</div>
+					</section>
+
+					<section class="panel">
+						<h2>AI / ML Work</h2>
+						<p>
+							I work with TensorFlow, Keras, PyTorch, scikit-learn, LangChain, vector databases,
+							and RAG workflows for AI and LLM-based applications.
+						</p>
+						<div class="chips">
+							{aiTech.map((item) => <span class="chip">{item}</span>)}
+						</div>
+					</section>
+
+					<section class="panel">
+						<h2>Work Highlights</h2>
+						<ul class="list">
+							<li>I built fully functional Telegram bots.</li>
+							<li>I worked on real-time messaging systems for secure communication, cloud sync, and high-traffic use.</li>
+							<li>I developed and fine-tuned small LLMs and integrated them into applications with LangChain.</li>
+						</ul>
+					</section>
 				</div>
-			</section>
-			<section>
-				<h2 class="section-title">Education</h2>
-				<div class="content">
-					<p>Zero to Mastery: Full Stack Web development</p>
-				</div>
-			</section>
-			<section>
-				<h2 class="section-title">Skills</h2>
-				<div class="content">
-					<p>My journey has equipped me with a versatile skill set that encompasses
-						HTML, CSS, JavaScript, React.js, Astro, Node, Express.js, PostgreSQL.
-						These skills enable me to conceptualize, design, and implement robust and engaging web solutions.</p>
-				</div>
-			</section>
+			</div>
 		</main>
 
 		<ContactCTA />
@@ -61,59 +100,91 @@ import { getAssetPath } from '../lib/config';
 </BaseLayout>
 
 <style>
-	.about {
+	.resume {
 		display: flex;
 		flex-direction: column;
-		gap: 3.5rem;
+		gap: 2rem;
 	}
 
-	img {
-		margin-top: 1.5rem;
-		border-radius: 1.5rem;
-		box-shadow: var(--shadow-md);
+	.resume-grid {
+		display: grid;
+		gap: 1.5rem;
 	}
 
-	section {
+	.sidebar,
+	.main-column {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
-		color: var(--gray-200);
+		gap: 1rem;
 	}
 
-	.section-title {
-		grid-column-start: 1;
-		font-size: var(--text-xl);
+	.panel {
+		border: 1px solid var(--gray-800);
+		border-radius: 1.25rem;
+		padding: 1.25rem;
+		background-color: var(--gray-999_40);
+		box-shadow: var(--shadow-sm);
+	}
+
+	.panel h2 {
+		margin-bottom: 0.75rem;
+		font-size: var(--text-lg);
 		color: var(--gray-0);
 	}
 
-	.content {
-		grid-column: 2 / 4;
+	.panel p,
+	.list li {
+		color: var(--gray-200);
+		line-height: 1.7;
 	}
 
-	.content :global(a) {
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
+	.list {
+		margin: 0;
+		padding-left: 1.2rem;
+		display: grid;
+		gap: 0.85rem;
 	}
 
-	.content :global(a:hover),
-	.content :global(a:focus) {
-		text-decoration-color: currentColor;
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.55rem 0.85rem;
+		border-radius: 999px;
+		border: 1px solid var(--gray-800);
+		background: var(--gray-900);
+		color: var(--gray-100);
+		font-size: var(--text-sm);
+		white-space: nowrap;
 	}
 
 	@media (min-width: 50em) {
-		.about {
-			display: grid;
-			grid-template-columns: 1fr 60% 1fr;
+		.resume-grid {
+			grid-template-columns: minmax(18rem, 0.85fr) minmax(0, 1.15fr);
+			align-items: start;
 		}
 
-		.about > :global(:first-child) {
-			grid-column-start: 2;
+		.sidebar {
+			position: sticky;
+			top: 1.5rem;
 		}
 
-		section {
-			display: contents;
-			font-size: var(--text-lg);
+		.panel {
+			padding: 1.5rem;
+			border-radius: 1.5rem;
+		}
+
+		.panel h2 {
+			font-size: var(--text-xl);
+		}
+
+		.resume {
+			gap: 2.5rem;
 		}
 	}
 </style>
