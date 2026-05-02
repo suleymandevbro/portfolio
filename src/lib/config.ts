@@ -4,12 +4,11 @@ export const config = {
 };
 
 export function getPath(path: string): string {
-	// Remove leading slash if present, then add base prefix
-	const cleanPath = path.startsWith('/') ? path.slice(1) : path;
-	return `${config.base}/${cleanPath}`;
+	// Return path as-is since Astro's base path will handle it
+	return path;
 }
 
 export function getAssetPath(path: string): string {
-	const cleanPath = path.startsWith('/') ? path.slice(1) : path;
-	return `${config.base}/assets/${cleanPath}`;
+	// Return path as-is since Astro's base path will handle it
+	return `/assets/${path}`;
 }
