@@ -6,7 +6,7 @@ pages:
     - npm run build
   artifacts:
     paths:
-      - dist
-  publish: dist
+      - public
+  publish: public
   only:
     - main

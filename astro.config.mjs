@@ -4,4 +4,6 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
     site: 'https://suleymanmyradov.tkm-group.gitlab.io',
     base: '/portfolio',
+    outDir: 'public',
+    publicDir: 'static',
 });
