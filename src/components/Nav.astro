@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import type { iconPaths } from './IconPaths';
-import { getPath } from '../lib/config';
+import { getPath, config } from '../lib/config';
 
 /** Main menu items */
 const textLinks: { label: string; href: string }[] = [
@@ -47,7 +47,7 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 								{
 									active:
 										Astro.url.pathname === href ||
-										(href !== '/' && Astro.url.pathname.startsWith(href)),
+										(href !== config.base + '/' && href !== config.base && Astro.url.pathname.startsWith(href)),
 								},
 							]}
 							href={href}
@@ -85,7 +85,7 @@ const iconLinks: { label: string; href: string; icon: keyof typeof iconPaths }[]
 								{
 									active:
 										Astro.url.pathname === href ||
-										(href !== '/' && Astro.url.pathname.startsWith(href)),
+										(href !== config.base + '/' && href !== config.base && Astro.url.pathname.startsWith(href)),
 								},
 							]}
 							href={href}

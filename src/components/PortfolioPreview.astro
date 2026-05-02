@@ -6,8 +6,10 @@ interface Props {
 	project: CollectionEntry<'work'>;
 }
 
-const { data, slug } = Astro.props.project;
+const { data, id } = Astro.props.project;
 const imagePath = data.img.startsWith('/') ? data.img.replace('/assets/', '') : data.img;
+// Remove .md or .mdx extension from id for the URL slug
+const slug = id.replace(/\.(md|mdx)$/, '');
 ---
 
 <a class="card" href={getPath(`/work/${slug}`)}>
