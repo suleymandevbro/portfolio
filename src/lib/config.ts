@@ -10,6 +10,6 @@ export function getPath(path: string): string {
 }
 
 export function getAssetPath(path: string): string {
-	// Return path as-is since Astro's base path will handle assets
-	return `/assets/${path}`;
+	// Static assets need manual base path prefix
+	return `${config.base}/assets/${path}`;
 }
