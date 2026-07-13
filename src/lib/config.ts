@@ -1,6 +1,6 @@
 export const config = {
 	base: '/portfolio',
-	site: 'https://suleymanmyradov.tkm-group.gitlab.io',
+	site: 'https://suleymandevbro.github.io',
 };
 
 export function getPath(path: string): string {
